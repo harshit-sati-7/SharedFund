@@ -1,0 +1,17 @@
+
+# Banking data - never upload
+file.json
+trans.json
+transRec.json
+
+# Python cache
+__pycache__/
+*.pyc
+
+# Virtual environments
+venv/
+.venv/
+
+# Secrets
+.env
+.streamlit/secrets.toml
