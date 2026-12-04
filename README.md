@@ -44,10 +44,6 @@ python -m pip install streamlit
 streamlit run app.py
 ```
 
-## Data safety
-
-Do not commit personal or financial data, PINs, transaction histories, or secrets. Keep local data files out of version control. Before any multi-user or real-world deployment, SharedFund will need proper authentication, permissions, secure storage, backups, audit logs, and appropriate legal and compliance review.
-
----
-
+**Data Safety**
+Initally Data is stored as json file and PIN is hashed with salt so PIN will not be exposed in any consequenses.
 *Shared money. Clear responsibilities. Stronger communities.*
