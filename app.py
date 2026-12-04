@@ -52,15 +52,30 @@ section[data-testid="stSidebar"] div[role="radiogroup"] label:hover {
 """, unsafe_allow_html=True)
 
 total_balance=0
+total_transaction=0
+
 
 try:
     with open("file.json","r") as f:
         data=json.load(f)
+        for i in data:
+            total_balance+=i['balance']
+   
         
 except FileNotFoundError:
-    st.write("No account Yet")        
+    st.write("No account Yet")
+except json.JSONDecodeError:
+    pass       
     
-
+try:
+    with open("trans.json","r") as f2:
+        trans_data=json.load(f2)
+            
+        total_transaction+=len(trans_data)
+except json.JSONDecodeError:
+    pass
+except FileNotFoundError:
+    pass    
 
 format_fun=lambda i: accounts[i].name
 accounts=B.readfromjson()
@@ -93,10 +108,10 @@ if selected_page=="Dashboard":
         st.metric("Total Accounts",len(listo))
     
     with col2:
-        st.metric("Total Balance $",50)
+        st.metric("Total Balance  ₹ ",total_balance)
 
     with col3:
-        st.metric("Total Transactions",18)        
+        st.metric("Total Transactions",total_transaction)        
 
 
 
