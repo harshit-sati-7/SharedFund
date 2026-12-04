@@ -51,7 +51,7 @@ section[data-testid="stSidebar"] div[role="radiogroup"] label:hover {
 </style>
 """, unsafe_allow_html=True)
 
-total_balance=
+total_balance=0
 
 try:
     with open("file.json","r") as f:
